@@ -1,0 +1,94 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+
+Documentation   Test Suite for GitLab Issue Page. Covers creating, editing, and deleting issues within projects.
+				Includes validation of messages and error handling for invalid operations.
+Pre Condition   Open browser, login with valid user credentials, and navigate to a project where issues can be managed, 
+				project must be created by the user before
+Post Condition   Close browser after each test case
+Tags             issue, create, edit, delete
+
+
+#******************* Common Variables ********************
+
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+
+ ProjectsUrl =  https://gitlab.com/dashboard/projects
+ ProjectName = FirstProject
+ IssueTitle = taskTest
+ NewIssueTitle = taskTest02
+ DescriptionText = This is a test issue description
+
+
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+# TODO: Write Positive Test Cases and Test Process steps
+
+# Positive Test examples are below write test process steps for each below test case
+
+*** Test Cases ***
+
+Create Issue
+	Navigate to ProjectsUrl
+	Select FirstProject
+    Select 'Issues'
+	Click 'New Item'
+    Select Type 'Issue'
+    Input IssueTitle
+    Write DescriptionText
+    Click 'Create issue'
+	Verify that new issue is added to the page
+
+
+Update name of issue
+	Navigate to ProjectsUrl
+	Select FirstProject
+    Select 'Issues'
+	Select issue
+	Click 'Edit'
+	Edit title - > NewIssueTitle
+	Click 'Save changes'
+	Verify that issue's title is updated
+
+
+Create second issue with previous updated name
+	Navigate to ProjectsUrl
+	Select FirstProject
+	Select 'Issues'
+	Click 'New Item'
+    Select Type
+    Input NewIssueTitle
+    Write Description
+    Click 'Create issue'
+	Verify that new issue is added to the page
+
+Delete First Issue
+    Navigate to ProjectsUrl
+	Select FirstProject
+	Select 'Issues'
+	Select first issue created
+	Click 3 dots
+	Click 'Delete issue'
+    Confirm warning by clicking 'Delete issue'
+    Verify that issue is deleted
+
+
+Create Issue without Title
+    Navigate to ProjectsUr
+    Select project ProjectName
+    Select 'Issues'
+    Click 'New Item'
+    Select Type 'Issue'
+    Leave Title empty
+    Input Description DescriptionText
+    Click 'Create issue'
+    Verify that error message "A title is required"

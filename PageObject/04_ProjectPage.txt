@@ -1,0 +1,132 @@
+
+#******************** Settings ************************
+
+
+*** Settings ***
+
+Documentation   Project Page Test Suite for GitLab. Covers full CRUD operations: creating blank and template projects, 
+				reading and validating project information, updating project details (e.g., project name) 
+				and deleting projects. Includes both positive scenarios and negative scenarios.
+Pre Condition   Open browser, login with valid user credentials, and navigate to Project Page
+Post Condition  Close browser after each test case
+Tags            project, create, update, delete, positive, negative
+
+
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+# TODO: Write Project creation field variables
+
+ ProjectsUrl =  https://gitlab.com/dashboard/projects
+ BlankProjectUrl =  https://gitlab.com/projects/new#blank_project
+ TemplateProjectUrl = https://gitlab.com/projects/new#create_from_template
+
+ProjectName = FirstProject
+UserProjectUrl = https:/gitlab.com/terhipine/FirstProject
+GroupProjectUrl = https://gitlab.com/terhipine-group/GroupProject
+TemplateProjectUrl = https://gitlab.com/terhipine/templatetest
+TemplateProjectName = TemplateTest
+UpdatedTemplateName = TemplateTest11
+GroupProjectName = GroupProject
+
+
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+# TODO: Write Positive and Negative Test Cases and Test Process steps
+
+# Positive Test examples are below write test process steps for each below test case
+ 
+	Update name of template project
+	Delete template project
+	Valide that message is showing Project 'First project ' was successfully created.
+
+	Create Blank Project for user
+		Navigate to BlankProjectUrl
+		Input ProjectName
+		Input UserProjectUrl
+		Set visibilty level to 'Private'
+		Set Project Configuration 'Initialize repository with a README..'
+		Click 'Create project'
+		Validate that message is showing 'Project 'FirstProject' was successfully created.'.
+
+	Create Blank Project for user group
+		Navigate to BlankProjectUrl
+		Input GroupProjectName
+		Input GroupProjectUrl
+		Set visibilty level to 'Public'
+		Set Project Configuration 'Initialize repository with a README..'
+		Click 'Create project'
+		Validate that message is showing 'Project 'GroupProject' was successfully created.'.
+
+	Create Template Project
+		Navigate To TemplateProjectUrl
+		Select template (Serverless Framework/JS)
+		Click "use template"
+		Input Project name
+		Input TemplateProjectUrl
+		Write project description
+		Set visibilty level to 'Private'
+		Set Project Configuration 'Initialize repository with a README..'
+		Click 'Create project'
+		Validate that message is showing 'The project was successfully imported.'.
+
+
+	Previewing templates
+		Navigate To TemplateProjectUrl
+		Select template (Serverless Framework/JS)
+		Click "Preview"
+		Verify that new browser windows opens.
+
+
+	Update Name of Template Project
+		Navigate to ProjectsUrl
+		Select Projects > Member
+		Select project 'TemplateProjectName' & click 3 dots on right side
+		Select Edit
+		Edit name of project
+		Click 'Save changes'
+		Validate that message is showing 'Project 'UpdatedTemplateName' was successfully updated.'
+
+
+	Delete Template Project
+		Navigate to ProjectsUrl
+		Select Projects > Member
+		Select project 'TemplateProjectName' & click 3 dots on right side
+		Select Delete
+		Confirm warning
+		Click 'Yes, delete project'
+		Validate that message is showing 'Project 'UpdatedTemplateName' will be deleted on YYYY-MM-DD'
+
+
+# Negative Test examples are below write test process steps for each below test case
+
+	Create blank project with a existing name with same path
+		Navigate to ProjectsUrl
+		Click 'New project'
+		Select 'Blank Project'
+		Input ProjectName
+		Input UserProjectUrl
+		Set visibilty level to 'Private'
+		Set Project Configuration 'Initialize repository with a README..'
+		Click 'Create project'
+		Validate that message is showing 'The form contains the following errors: Project namespace name has already been taken. Name has already been taken Path has already been taken'.
+
+	Create blank project with a existing name
+		Navigate to ProjectsUrl
+		Click 'New project'
+		Select 'Blank Project'
+		Input ProjectName
+		Input GroupProjectUrl
+		Set visibilty level to 'Private'
+		Set Project Configuration 'Initialize repository with a README..'
+		Click 'Create project'
+		Validate that message is showing 'Project 'ProjectName' was successfully created.'.
+
+

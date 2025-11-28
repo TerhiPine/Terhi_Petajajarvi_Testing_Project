@@ -1,0 +1,144 @@
+
+#******************** Settings ************************
+
+
+Documentation   User Registration Test Suite for GitLab. Covers verification of successful registration with valid credentials, 
+				handling of invalid inputs (e.g., existing email, invalid email format, short password), 
+				and social login options (Google, GitHub, Salesforce, Bitlocker).
+Pre Condition    Open browser and navigate to SignupUrl
+Post Condition   Close browser after each test case
+Tags             registration, signup, positive, negative, social-login
+
+
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+# TODO: Write Registration field variables
+
+SignupUrl = https://gitlab.com/users/sign_up
+Firstname = Test
+Lastname = 	Testaaja
+NewUserName = testuser12345
+NewUserEmail = testuser12345@example.com
+NewUserPassword = H3lsinki2024!
+InvalidEmail = invalidemail
+ShortPassword = heppa
+CommonPassword = password123
+NamePassowo	rd = Terhiaakkoset
+
+
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+
+# Positive Test examples are below write test process steps for each below test case
+
+	Register user with valid credentials 
+		Navigate to SignupUrl
+		Input Firstname
+		Input Lastname
+		Input NewUserName
+		Input NewUserEmail
+		Input NewUserPassword
+		Submit Signup Form
+		Verify page should ask verification code send to the email
+
+	Register user without agreeing being contacted by gitlab
+		Navigate to SignupUrl
+		Input Firstname
+		Input Lastname
+		Input NewUserName
+		Input NewUserEmail
+		Input NewUserPassword
+		Unselect checkbox 'I agree that GitLab can contact me by email or telephone about its product, services, or events.'
+		Submit Signup form
+		Verify page should ask verification code, which is send to the email
+
+	Register user with Google Account
+		Navigate to SignupUrl
+		Click button 'Google'
+		Verify page should contain "Login to Google"
+
+	Register user with GitHub Account
+		Navigate To SignupUrl
+		Click button 'GitHub'
+		Verify page should contain "Login to GitHub"
+
+	Register user with Salesforce Account
+		Navigate to SignupUrl
+		Click button 'Salesforce'
+		Verify page should contain "Login to Salesforce"
+
+	Register user with Bitbucket
+		Navigate to SignupUrl
+		Click button 'Bitbucket'
+		Verify page should contain "Login to Bitbucket"
+
+# Negative Test examples keywords are below write test process steps for each below test case 
+
+
+	Register user without any credentials
+		Verify that registration fails if all fields are empty
+		Navigate to SignupUrl
+		Do not provide any credentials
+		Verify that page shows all needed fields
+
+	Register with invalid email
+		Navigate to SignupUrl
+		Input Firstname
+		Input Lastname
+		Input NewUserName
+		Input InvalidEmail
+		Input NewUserPassword
+		Submit Signup Form
+		Verify Page Should Contain Error message "Email has already been taken."
+
+	Register with existing username
+		Navigate to SignupUrl
+		Input Firstname
+		Input Lastname
+		Input UsedName
+		Input NewUserEmail
+		Input NewUserPassword
+		Submit Signup Form
+		Verify Page Should Contain Error message "Username is already taken."
+
+	Register with too short password
+		Navigate to SignupUrl
+		Input Firstname
+		Input Lastname
+		Input NewUserName
+		Input NewUserEmail
+		Input ShortPassword
+		Submit Signup Form
+		Verify Page Should Contain Error message "Must be between 8-128 characters"
+
+	Register with password which uses common phrase
+		Navigate to SignupUrl
+		Input Firstname
+		Input Lastname
+		Input NewUserName
+		Input NewUserEmail
+		Input CommonPassword
+		Submit Signup Form
+		Verify Page Should Contain Error message "Cannot use common phrases (e.g. "password")"
+
+	Register with password which uses name, username, or email
+		Navigate to SignupUrl
+		Input Firstname
+		Input Lastname
+		Input NewUserName
+		Input NewUserEmail
+		Input NamePassword
+		Submit Signup Form
+		Verify Page Should Contain Error message "Cannot include your name, username, or email"
+
+
+
+
